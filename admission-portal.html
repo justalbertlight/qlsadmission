@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admission Portal – Quantum Leap Schools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Core palette — cool, calm, professional */
+      --navy:    #0C2142;      /* deep anchor navy */
+      --royal:   #1A4F9C;      /* royal blue — primary brand */
+      --mid:     #3A6EC4;      /* mid blue — hover states */
+      --pale:    #E9EFF9;      /* very pale blue — section bg */
+      --ice:     #F4F7FC;      /* near-white with blue tint */
+      --white:   #FFFFFF;
+
+      /* Text */
+      --text:    #0E1E35;
+      --muted:   #4E6585;
+      --border:  #CAD5E8;
+
+      /* Accent — used sparingly */
+      --teal:    #1E8A9A;
+      --slate:   #7A90B0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--ice);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--navy);
+      color: rgba(255,255,255,.58);
+      font-size: .775rem;
+      letter-spacing: .045em;
+      padding: .42rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+    .topbar a { color: #90B8E8; text-decoration: none; }
+    .topbar a:hover { color: #fff; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 2.5px solid var(--royal);
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: .85rem 2.5rem;
+      box-shadow: 0 1px 18px rgba(12,33,66,.09);
+    }
+
+    .logo-wrap { display: flex; align-items: center; gap: .85rem; }
+    .logo-crest {
+      width: 50px; height: 50px;
+      background: var(--royal); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      color: var(--white); font-size: 1.25rem; font-weight: 900;
+      flex-shrink: 0; letter-spacing: -.02em;
+      border: 2.5px solid #90B8E8;
+    }
+    .logo-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem; color: var(--navy); line-height: 1.15;
+    }
+    .logo-text span {
+      font-size: .7rem; color: var(--muted);
+      letter-spacing: .09em; text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text);
+      font-size: .88rem; font-weight: 500;
+      letter-spacing: .01em; transition: color .18s;
+    }
+    .nav-links a:hover { color: var(--royal); }
+
+    .btn-apply {
+      background: var(--royal); color: var(--white); border: none;
+      padding: .6rem 1.5rem; border-radius: 5px;
+      font-family: 'DM Sans', sans-serif; font-weight: 600;
+      font-size: .875rem; cursor: pointer;
+      transition: background .2s, transform .15s;
+      text-decoration: none; display: inline-block; letter-spacing: .01em;
+    }
+    .btn-apply:hover { background: var(--mid); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 86vh;
+      background: var(--navy);
+      overflow: hidden; display: flex; align-items: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 75% 40%, rgba(26,79,156,.55) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 50% at 10% 80%, rgba(30,138,154,.12) 0%, transparent 60%),
+        repeating-linear-gradient(
+          0deg, transparent, transparent 58px,
+          rgba(255,255,255,.025) 58px, rgba(255,255,255,.025) 59px
+        ),
+        repeating-linear-gradient(
+          90deg, transparent, transparent 58px,
+          rgba(255,255,255,.018) 58px, rgba(255,255,255,.018) 59px
+        );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1180px; margin: 0 auto;
+      padding: 5rem 2.5rem;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-left { animation: fadeUp .75s ease both; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(144,184,232,.12);
+      border: 1px solid rgba(144,184,232,.3);
+      color: #A8CDEE; font-size: .73rem; letter-spacing: .13em;
+      text-transform: uppercase; padding: .3rem 1rem;
+      border-radius: 3px; margin-bottom: 1.3rem;
+    }
+    .hero-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      color: var(--white); line-height: 1.18;
+      margin-bottom: 1.1rem; font-weight: 700;
+    }
+    .hero-left h2 em { font-style: normal; color: #7EB8E8; }
+    .hero-left p {
+      color: rgba(255,255,255,.65); font-size: 1rem;
+      line-height: 1.78; margin-bottom: 2rem;
+      max-width: 470px; font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: .9rem; flex-wrap: wrap; }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,.3);
+      color: rgba(255,255,255,.85); padding: .6rem 1.5rem;
+      border-radius: 5px; font-weight: 500; font-size: .875rem;
+      cursor: pointer; background: transparent;
+      transition: border-color .2s, color .2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { border-color: #7EB8E8; color: #7EB8E8; }
+
+    /* Hero status card */
+    .hero-right { animation: fadeUp .75s .18s ease both; }
+    .status-card {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+    .status-card-title {
+      font-size: .78rem; letter-spacing: .12em;
+      text-transform: uppercase; color: #7EB8E8;
+      font-weight: 600; margin-bottom: 1.4rem;
+      padding-bottom: .9rem; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .stat-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .65rem 0; border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { color: rgba(255,255,255,.55); font-size: .85rem; }
+    .stat-val { color: var(--white); font-weight: 500; font-size: .9rem; }
+    .badge-open {
+      background: rgba(56,189,135,.14); color: #5DDBA8;
+      font-size: .7rem; padding: .18rem .65rem; border-radius: 20px; font-weight: 600;
+    }
+    .badge-limited {
+      background: rgba(255,165,80,.12); color: #FFAA55;
+      font-size: .7rem; padding: .18rem .65rem; border-radius: 20px; font-weight: 600;
+    }
+    .badge-interview {
+      background: rgba(126,184,232,.12); color: #7EB8E8;
+      font-size: .7rem; padding: .18rem .65rem; border-radius: 20px; font-weight: 600;
+    }
+
+    /* ── SHARED SECTION STYLES ── */
+    section { padding: 5rem 2.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .72rem; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--royal);
+      font-weight: 600; margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+      color: var(--navy); margin-bottom: .9rem; font-weight: 700;
+    }
+    .section-sub {
+      color: var(--muted); font-size: .97rem;
+      line-height: 1.72; max-width: 540px; font-weight: 300;
+    }
+    .section-divider {
+      width: 36px; height: 3px; background: var(--royal);
+      border-radius: 2px; margin: .9rem 0 1.4rem; opacity: .5;
+    }
+
+    /* ── CLASSES ── */
+    .classes { background: var(--white); }
+    .classes-grid {
+      margin-top: 2.8rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.3rem;
+    }
+    .class-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 1.7rem 1.4rem;
+      transition: border-color .22s, box-shadow .22s, transform .22s;
+      cursor: default; position: relative; overflow: hidden;
+    }
+    .class-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--royal); transform: scaleX(0);
+      transform-origin: left; transition: transform .3s ease;
+    }
+    .class-card:hover {
+      border-color: var(--royal);
+      box-shadow: 0 6px 28px rgba(26,79,156,.1);
+      transform: translateY(-3px);
+    }
+    .class-card:hover::after { transform: scaleX(1); }
+    .class-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+    .class-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--navy); margin-bottom: .35rem;
+    }
+    .class-card p { font-size: .84rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+    .class-tag {
+      display: inline-block; margin-top: .85rem; font-size: .7rem;
+      background: var(--pale); color: var(--royal);
+      padding: .22rem .7rem; border-radius: 3px;
+      font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+    }
+
+    /* ── HOW TO APPLY ── */
+    .how { background: var(--ice); }
+    .steps {
+      margin-top: 2.8rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.3rem; counter-reset: steps;
+    }
+    .step {
+      background: var(--white); border-radius: 10px;
+      padding: 1.7rem 1.5rem; border: 1px solid var(--border);
+      position: relative; counter-increment: steps;
+    }
+    .step::before {
+      content: counter(steps, decimal-leading-zero);
+      position: absolute; top: 1.1rem; right: 1.3rem;
+      font-family: 'Playfair Display', serif; font-size: 1.9rem;
+      color: rgba(26,79,156,.1); font-weight: 900; line-height: 1;
+    }
+    .step-icon { font-size: 1.65rem; margin-bottom: .7rem; }
+    .step h3 { font-size: .97rem; font-weight: 600; color: var(--navy); margin-bottom: .35rem; }
+    .step p { font-size: .84rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+    /* ── APPLY FORM SECTION ── */
+    .apply-section {
+      background: var(--navy); position: relative; overflow: hidden;
+    }
+    .apply-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 70% at 95% 50%, rgba(26,79,156,.5), transparent 65%);
+      pointer-events: none;
+    }
+    .apply-section .section-label { color: #90B8E8; }
+    .apply-section .section-title { color: var(--white); }
+    .apply-section .section-sub  { color: rgba(255,255,255,.55); }
+    .apply-section .section-divider { background: #5A90CC; }
+
+    .form-card {
+      margin-top: 2.8rem; background: var(--white);
+      border-radius: 12px; padding: 2.2rem 2.4rem;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28); max-width: 840px;
+    }
+    .form-note {
+      display: flex; align-items: flex-start; gap: .6rem;
+      background: var(--pale); border-left: 3px solid var(--royal);
+      padding: .75rem 1.1rem; border-radius: 0 6px 6px 0;
+      font-size: .84rem; color: var(--text);
+      margin-bottom: 1.6rem; line-height: 1.6;
+    }
+    .gform-embed { width: 100%; min-height: 900px; border: none; border-radius: 8px; }
+    .form-placeholder {
+      text-align: center; padding: 3rem 2rem;
+      border: 2px dashed var(--border); border-radius: 10px; background: var(--ice);
+    }
+    .form-placeholder .ph-icon { font-size: 2.8rem; margin-bottom: .9rem; }
+    .form-placeholder h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy); font-size: 1.3rem; margin-bottom: .5rem;
+    }
+    .form-placeholder p {
+      color: var(--muted); font-size: .88rem; margin-bottom: 1.2rem;
+      max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.65;
+    }
+    .form-placeholder code {
+      display: block; background: #EAF0F8; padding: .5rem 1rem;
+      border-radius: 4px; font-size: .78rem; color: var(--navy);
+      margin-bottom: 1rem; word-break: break-all; text-align: left;
+    }
+
+    /* ── REQUIREMENTS ── */
+    .requirements { background: var(--white); }
+    .req-grid {
+      margin-top: 2.8rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem;
+    }
+    .req-box { border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .req-box-header {
+      background: var(--royal); color: var(--white);
+      padding: .85rem 1.3rem; font-weight: 600; font-size: .9rem;
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .req-box ul { list-style: none; padding: 1.1rem 1.3rem; }
+    .req-box ul li {
+      padding: .48rem 0; font-size: .86rem; color: var(--text);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: .5rem;
+      font-weight: 300; line-height: 1.55;
+    }
+    .req-box ul li:last-child { border-bottom: none; }
+    .req-box ul li::before { content: '✓'; color: var(--royal); font-weight: 700; flex-shrink: 0; margin-top: .05rem; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); color: rgba(255,255,255,.5); padding: 3rem 2.5rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,.09); margin-bottom: 1.4rem;
+    }
+    .footer-brand .f-logo { display: flex; align-items: center; gap: .7rem; margin-bottom: .9rem; }
+    .footer-brand .f-crest {
+      width: 38px; height: 38px; background: rgba(255,255,255,.1);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; color: #90B8E8;
+      font-size: 1rem; font-weight: 900;
+      border: 1.5px solid rgba(144,184,232,.3); flex-shrink: 0;
+    }
+    .footer-brand h3 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1rem; }
+    .footer-brand p { font-size: .83rem; line-height: 1.72; font-weight: 300; }
+    .footer-col h4 {
+      color: #90B8E8; font-size: .75rem;
+      letter-spacing: .11em; text-transform: uppercase; margin-bottom: .85rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .4rem; font-size: .83rem; font-weight: 300; }
+    .footer-col a { color: rgba(255,255,255,.5); text-decoration: none; transition: color .18s; }
+    .footer-col a:hover { color: #90B8E8; }
+    .footer-bottom { font-size: .76rem; text-align: center; color: rgba(255,255,255,.3); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      .hero-content { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-right { display: none; }
+      nav { padding: .8rem 1.2rem; }
+      .nav-links { display: none; }
+      .req-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 1.5rem; }
+      section { padding: 3.5rem 1.2rem; }
+      .form-card { padding: 1.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>📍 Ikorodu, Lagos, Nigeria</span>
+  <span>
+    📞 <a href="tel:+2348000000000">+234 800 000 0000</a>
+    &nbsp;|&nbsp;
+    ✉ <a href="mailto:admissions@quantumleapschools.edu.ng">admissions@quantumleapschools.edu.ng</a>
+  </span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-crest">QLS</div>
+    <div class="logo-text">
+      <h1>Quantum Leap Schools</h1>
+      <span>Ikorodu, Lagos &nbsp;·&nbsp; Excellence in Education</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#how">How to Apply</a></li>
+    <li><a href="#apply">Application</a></li>
+    <li><a href="#requirements">Requirements</a></li>
+  </ul>
+  <a href="#apply" class="btn-apply">Apply Now →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">🎓 2025 / 2026 Academic Session — Now Open</div>
+      <h2>Begin Your Child's Journey at <em>Quantum Leap Schools</em></h2>
+      <p>Applications are open for Primary 1 through SS3 at our Ikorodu, Lagos campus. A place where academic rigour, discipline, and character development shape future leaders.</p>
+      <div class="hero-btns">
+        <a href="#apply" class="btn-apply">Apply for Admission</a>
+        <a href="#how" class="btn-outline">How It Works</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="status-card">
+        <div class="status-card-title">📋 Admission Status — 2025 / 2026</div>
+        <div class="stat-row">
+          <span class="stat-label">Primary 1 – 3</span>
+          <span class="stat-val"><span class="badge-open">Open</span></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Primary 4 – 6</span>
+          <span class="stat-val"><span class="badge-open">Open</span></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">JSS 1 – 3</span>
+          <span class="stat-val"><span class="badge-open">Open</span></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">SS 1 & 2</span>
+          <span class="stat-val"><span class="badge-limited">Limited Slots</span></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">SS 3 (Transfer)</span>
+          <span class="stat-val"><span class="badge-interview">By Interview</span></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Application Deadline</span>
+          <span class="stat-val">31 August 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section class="classes" id="classes">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Admission Levels Available</h2>
+    <div class="section-divider"></div>
+    <p class="section-sub">We welcome new students across all levels of primary and secondary education for the 2025/2026 academic session.</p>
+    <div class="classes-grid">
+      <div class="class-card">
+        <div class="class-icon">🏫</div>
+        <h3>Primary 1 – 3</h3>
+        <p>Foundation years focused on literacy, numeracy, and creative development in a structured, nurturing environment.</p>
+        <span class="class-tag">Ages 6 – 9</span>
+      </div>
+      <div class="class-card">
+        <div class="class-icon">📚</div>
+        <h3>Primary 4 – 6</h3>
+        <p>Building academic confidence and preparing pupils for the demands of secondary school education.</p>
+        <span class="class-tag">Ages 9 – 12</span>
+      </div>
+      <div class="class-card">
+        <div class="class-icon">🔬</div>
+        <h3>JSS 1 – 3</h3>
+        <p>Junior secondary curriculum aligned to BECE standards — broad-based learning with emerging specialisation.</p>
+        <span class="class-tag">Ages 12 – 15</span>
+      </div>
+      <div class="class-card">
+        <div class="class-icon">🎓</div>
+        <h3>SS 1 – 3</h3>
+        <p>Senior secondary — Science, Arts, or Commercial tracks with comprehensive WAEC and NECO preparation.</p>
+        <span class="class-tag">Ages 15 – 18</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO APPLY -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">How to Apply</h2>
+    <div class="section-divider"></div>
+    <p class="section-sub">Our admission process is straightforward and fully online — no queues, no paper forms.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">📝</div>
+        <h3>Fill the Form</h3>
+        <p>Complete the online application form below with accurate information about your child and family.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">📎</div>
+        <h3>Attach Documents</h3>
+        <p>Upload the required documents — birth certificate, previous results, and a passport photograph.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">📞</div>
+        <h3>Await Contact</h3>
+        <p>Our admissions team will reach out within 3 working days to confirm receipt and schedule a school visit.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">✅</div>
+        <h3>Screening &amp; Offer</h3>
+        <p>Eligible candidates are invited for a brief assessment, after which an admission offer is communicated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY FORM SECTION -->
+<section class="apply-section" id="apply">
+  <div class="section-inner">
+    <div class="section-label">Apply Now</div>
+    <h2 class="section-title">Admission Application Form</h2>
+    <div class="section-divider"></div>
+    <p class="section-sub">Fill in the form carefully. All required fields must be completed. You will receive a confirmation after submission.</p>
+
+    <div class="form-card">
+      <div class="form-note">
+        <span>ℹ️</span>
+        <span><strong>Note:</strong> This form is powered by Google Forms. Your responses are securely stored and accessible only to the Quantum Leap Schools admissions office.</span>
+      </div>
+
+      <!--
+        ═══════════════════════════════════════════════════════
+        STEP 1: Paste your Google Form embed URL in src below.
+        It looks like:
+        https://docs.google.com/forms/d/e/XXXXXX/viewform?embedded=true
+
+        STEP 2: Delete   style="display:none;"   from the iframe.
+        The placeholder above it will hide automatically.
+        ═══════════════════════════════════════════════════════
+      -->
+
+      <div class="form-placeholder" id="form-placeholder">
+        <div class="ph-icon">📋</div>
+        <h3>Google Form Goes Here</h3>
+        <p>Create your Google Form, copy the embed link, and paste it into the iframe <code>src</code> attribute in this file.</p>
+        <code>https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true</code>
+        <p style="font-size:.78rem;color:#7A90B0;">See the setup guide provided with this file for step-by-step instructions.</p>
+      </div>
+
+      <iframe
+        class="gform-embed"
+        id="gform-iframe"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSd4XyHb9yxn5SZYSiquV513Lt5jv31E9mFHNrnrXUulAIY9gQ/viewform?embedded=true" width="640" height="961" frameborder="0" marginheight="0" marginwidth="0"
+        
+        loading="lazy"
+        title="Quantum Leap Schools Admission Application Form"
+      >Loading form…</iframe>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="requirements" id="requirements">
+  <div class="section-inner">
+    <div class="section-label">What to Prepare</div>
+    <h2 class="section-title">Admission Requirements</h2>
+    <div class="section-divider"></div>
+    <p class="section-sub">Have the following documents ready before or shortly after submitting the online application.</p>
+    <div class="req-grid">
+      <div class="req-box">
+        <div class="req-box-header">🏫 Primary School Entry</div>
+        <ul>
+          <li>Child's Birth Certificate (original)</li>
+          <li>Recent passport photograph (white background)</li>
+          <li>Previous school report card (if applicable)</li>
+          <li>Parent / Guardian's valid ID</li>
+          <li>Immunisation record</li>
+          <li>Completed online application form</li>
+        </ul>
+      </div>
+      <div class="req-box">
+        <div class="req-box-header">🎓 Secondary School Entry</div>
+        <ul>
+          <li>Child's Birth Certificate</li>
+          <li>Recent passport photograph (white background)</li>
+          <li>Last two terms' result / report card</li>
+          <li>BECE result (for SS1 entry)</li>
+          <li>WAEC / NECO result (for transfer students)</li>
+          <li>Parent / Guardian's valid ID</li>
+          <li>Completed online application form</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="f-logo">
+          <div class="f-crest">QL</div>
+          <h3>Quantum Leap Schools</h3>
+        </div>
+        <p>Committed to producing well-rounded, academically excellent graduates who are ready to contribute meaningfully to Nigeria and the wider world.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#classes">Admission Levels</a></li>
+          <li><a href="#how">How to Apply</a></li>
+          <li><a href="#apply">Apply Now</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li>📍 Ikorodu, Lagos, Nigeria</li>
+          <li>📞 +234 800 000 0000</li>
+          <li>✉ admissions@quantumleapschools.edu.ng</li>
+          <li>🕐 Mon – Fri, 8 am – 4 pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Quantum Leap Schools, Ikorodu, Lagos. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Show iframe and hide placeholder if a real src is set
+  const iframe = document.getElementById('gform-iframe');
+  const placeholder = document.getElementById('form-placeholder');
+  if (iframe.src && iframe.src !== window.location.href && iframe.src !== '') {
+    placeholder.style.display = 'none';
+    iframe.style.display = 'block';
+  }
+
+  // Smooth scroll with sticky nav offset
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 75, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
